@@ -72,6 +72,11 @@ DSP inserts: `modules/hardware/audio/dsp.nix`, configs
 - **Live-coding scene** — `sc-live` (Super+Shift+T, scnvim) and `sclang-pwj`;
   `supercollider-link` is a user unit that links `scsynth` outs to
   `game-stereo` (pipewire-jack never auto-connects).
+- **Session control** — `sc-session start|stop|restart|status|record|monitor|patch`
+  boots the engine (`sclang` + `scsynth` under pw-jack, waits for the
+  SUPERDIRT READY marker, cleans up scsynth on stop), records into
+  `~/notes/music/supercollider/recordings/sc-<ts>.wav` and shows the
+  PipeWire graph. The editor half is `sc-live`.
 - **Quarks/UGens** — SuperDirt + Vowel + SuperDirtMixer + EQui + JSONlib,
   Dirt-Samples at a stable path, and ~25 Quarks (f0plugins, Steroids,
   SuperBufRd, XPlayBuf, mi-UGens, GutterSynth, MyUGens, TimeStretch, PitchShiftPA,
@@ -172,8 +177,12 @@ TidalCycles is no longer part of the setup. Removed:
 `midi2tidal` launcher, `venv-midi2tidal`, the `midi_to_tidalcycles` checkout,
 `tidal-cycles-mcp-server`, the `SuperDirtMixer/tidal` symlink,
 `~/.local/bin/tidal-edit`, `~/.local/state/tidalctl`, `~/.config/tidal`
-(a symlink to the project's BootTidal.hs), the `tidal.nvim` plugin clone and the
-`tidalctl` crate in `rust-pkgs`.
+(a symlink to the project's BootTidal.hs) and the `tidal.nvim` plugin clone.
+
+The `tidalctl` crate was not lost: its Tidal workspace commands (`code`, `new`,
+`demo`) went away with the rest, and the engine/record/monitor core came back as
+`sc-session` (state under `~/.local/state/sc-session`, recordings in the private
+SuperCollider workspace).
 
 `shabda` was **not** removed: it is a Freesound-pack browser that also speaks
 Strudel, so its Tidal `!reslist` output was dropped and the Strudel
