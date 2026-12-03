@@ -21,6 +21,8 @@ envs/<tool>/
 status.sh           one line per env: present? smoke passing?
 docs/inventory.md   measured state of every env, with the evidence
 docs/rebuild.md     how the venvs are built and what the host has to provide
+docs/stack.md       the one-page map of the whole music setup on this host
+                    (playback, production, analysis, hardware, data)
 ```
 
 ## Usage
@@ -44,7 +46,6 @@ headless box with the model weights that are already on `/zero`.
 | RVC voice conversion | `venv-rvc` | 3.12 | `Retrieval-based-Voice-Conversion-WebUI/webui.py` | imports its stack; no voice `.pth` installed yet |
 | NAM amp models | `venv-nam` | 3.11 | `nam`/`nam-full` (Tk GUI), or `nam.models.init_from_nam()` | model loads and runs headless on 0.12.3 (0.13.0 rejects the file format) |
 | GrooVAE humanizer | `venv-groovae` | 3.12 | `groovae/groove_humanize.py` | checkpoint loads through the checkout's own loader (CPU) |
-| MIDI to TidalCycles | `venv-midi2tidal` | 3.12 | `midi_to_tidalcycles/src/midi_to_tidalcycles.py` | fixed: `midi` (from git) and `numpy` were missing |
 | RAVE autoencoder | `venv-rave311` | 3.12 | `music_ai_libs/music_rave.py` | rebuilt: torch 2.13.0+cpu + librosa; encode/decode verified |
 | magenta | `venv-magenta` | 3.12 | — | no recoverable specification, see its README |
 | midi-gen | none | — | `midi-gen/bin/midi-gen` | 12 GB of models, all three venvs deleted; task list in README |
@@ -62,8 +63,11 @@ headless box with the model weights that are already on `/zero`.
 
 ## Verified 2026-12-03
 
-`./status.sh` passes for the five environments that have one; the two rows
-without an env are deliberate (`magenta` has no specification, `midi-gen` has no
-venvs). Rebuilds done that day: `venv-rave311` (was empty), `venv-midi2tidal`
-(missing `midi`/`numpy`), and `venv-nam` dropped from 0.13.0 to 0.12.3 because
-the only local `.nam` model predates the 0.13 layer-array format.
+`./status.sh` passes for the four environments that have one; the rows without
+an env are deliberate (`magenta` has no specification, `midi-gen` has no venvs).
+Rebuilds done that day: `venv-rave311` (was empty) and `venv-nam`, dropped from
+0.13.0 to 0.12.3 because the only local `.nam` model predates the 0.13
+layer-array format.
+
+The TidalCycles environment was removed on 2026-12-04 with the rest of the Tidal
+integration; see `docs/stack.md`, section 8.

@@ -10,7 +10,6 @@ The commands are reproducible; the `state` column is what they printed.
 | RVC voice conversion | `venv-rvc` | 3.12.14 | torch 2.13.0+rocm7.1, faiss-cpu, gradio, librosa, ffmpeg-python | imports clean; **0 CUDA devices** (the ROCm wheel registers none here), so CPU only |
 | NAM amp models | `venv-nam` | 3.11.15 | neural-amp-modeler **0.12.3**, torch 2.13.0+cu130, huggingface_hub | model loads and runs headless (input `(batch, length)`); the CLI itself is a Tk GUI and dies without `$DISPLAY`; 0.13.0 and git HEAD both reject the local `.nam` (pre-0.13 layer format, `head` at the top of `config`) |
 | GrooVAE | `venv-groovae` | 3.12.14 | torch 2.14.0+cu130, mido, networkx | checkpoint loads on CPU; CUDA wheels are pointless here |
-| MIDI → TidalCycles | `venv-midi2tidal` | 3.12.14 | mido, python-rtmidi, midi (git), numpy | was broken (`import midi` and `numpy` missing); the PyPI `midi` package has no files any more, so it comes from `vishnubob/python-midi` at a pinned commit |
 | RAVE | `venv-rave311` | 3.12.14 | torch 2.13.0+cpu, librosa, soundfile | was an empty venv; rebuilt 2026-12-03. `acids-rave` itself is **not** installed: 2.3.1 pins `scipy==1.10.0` and `pytorch-lightning==1.9.0`, which do not resolve next to a current torch, and inference only needs `torch.jit.load` |
 | magenta | `venv-magenta` | 3.12.14 | torch 2.13.0+cpu, transformers, tokenizers, soundfile | `bin/python` missing; no `magenta`/`note_seq`/TF anywhere — no specification, see its README |
 | midi-gen | — | — | — | 12 GB of models; all three venvs (`venv`, `venv-midilm`, `venv-text2midi`) were deleted 2026-11-23; the CLI at `bin/midi-gen` points at them |
@@ -35,14 +34,16 @@ The commands are reproducible; the `state` column is what they printed.
 # NAM is GUI-first; the headless path is the python API
 /zero/ai/music-ai/venv-nam/bin/nam --help   # -> _tkinter.TclError: no display name
 
-# the midi2tidal failure that was fixed
-/zero/ai/music-ai/venv-midi2tidal/bin/python midi_to_tidalcycles/src/midi_to_tidalcycles.py x.mid
-# -> ModuleNotFoundError: No module named 'midi'
-
 # the RAVE venv that had to be rebuilt
 ls /zero/ai/music-ai/venv-rave311/lib/python3.12/site-packages
 # -> _virtualenv.pth _virtualenv.py (nothing else)
 ```
+
+## Removed 2026-12-04
+
+`venv-midi2tidal`, the `midi_to_tidalcycles` checkout and the rest of the Tidal
+integration are gone; `docs/stack.md` section 8 lists what went and what stayed
+(SuperDirt stays, it is loaded from raw SuperCollider).
 
 ## Open questions
 
