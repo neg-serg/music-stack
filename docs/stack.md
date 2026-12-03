@@ -85,6 +85,9 @@ DSP inserts: `modules/hardware/audio/dsp.nix`, configs
   `renoise-osc` and `renoise-record` from `rust-pkgs`.
 - **Instruments** — Vital (`vital-standalone`), VCV Rack (`rack`), Surge XT,
   dexed, stochas, glicol-cli, vmpk; yabridge on demand.
+- **Strudel** — the browser engine driven from Neovim (`strudel.nvim` in
+  `nvim-config`); `shabda` prints a `samples('...')` line for a Shabda Freesound
+  pack and `shabda -a PACK` collects it in `~/notes/music/strudel/`.
 - **MIDI** — `virtual-midi` (4 ALSA-sequencer slots that survive unplugs),
   `a2jmidid`, `midi-bridge`.
 - **Assets** — the `audio-assets` login oneshot materialises Dirt-Samples,
@@ -169,7 +172,13 @@ TidalCycles is no longer part of the setup. Removed:
 `midi2tidal` launcher, `venv-midi2tidal`, the `midi_to_tidalcycles` checkout,
 `tidal-cycles-mcp-server`, the `SuperDirtMixer/tidal` symlink,
 `~/.local/bin/tidal-edit`, `~/.local/state/tidalctl`, `~/.config/tidal`
-(a symlink to the project's BootTidal.hs) and the `tidal.nvim` plugin clone.
+(a symlink to the project's BootTidal.hs), the `tidal.nvim` plugin clone and the
+`tidalctl` crate in `rust-pkgs`.
+
+`shabda` was **not** removed: it is a Freesound-pack browser that also speaks
+Strudel, so its Tidal `!reslist` output was dropped and the Strudel
+`samples('...')` line became the default (`--append` now writes to
+`~/notes/music/strudel/`, `-s` is accepted as a no-op).
 
 Deliberately kept:
 
