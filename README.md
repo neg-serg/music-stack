@@ -1,4 +1,4 @@
-# music-ai-envs
+# music-stack
 
 Provisioning, pins and smoke tests for the Python environments the music-AI
 work on trantor runs out of `/zero/ai/music-ai`.
