@@ -1,0 +1,5 @@
+mido==1.3.3
+numpy==2.5.5
+packaging==26.3
+python-midi @ git+https://github.com/vishnubob/python-midi@3fe5d295edb18ee211e163cb8369f4c3e691e418
+python-rtmidi==1.5.8
