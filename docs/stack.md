@@ -16,7 +16,8 @@ Owner boundaries (important):
 - `~/src/nix/music-ai-libs` = the Python payloads (`music_*.py`,
   `speech_clone.py`) the launchers execute.
 - `~/src/nix/music-stack` = this repo: the `/zero` environments, their pins,
-  their smoke tests, and this map.
+  their smoke tests, the operations scripts (`scripts/`: ROCm torch swap, model
+  mirrors, venv repair, the index/tags refresh), and this map.
 - `~/src/nix/rust-pkgs` = the Rust music tools (`music-index-tools`,
   `local-bin-audio`, `music-apply-tags`, `mpd-voice`, `renoise-osc`, `pwroute`,
   `questyle-ctl`).
@@ -166,7 +167,7 @@ Environments live on `/zero/ai/music-ai` (see `docs/inventory.md`, `status.sh`);
 | ---- | ---- |
 | `nixos-music` | `pkgs.music.*`: SC plugins/quarks/samples, SuperDirt(+Mixer), VSTPlugin, Protoplug, midi-transcribe(+payload), virtual-midi, renoise-redux recipe |
 | `music-ai-libs` | payloads executed by the launchers; 57-test suite |
-| `music-stack` | this repo: `/zero` envs, pins, smoke tests, this stack map |
+| `music-stack` | this repo: `/zero` envs, pins, smoke tests, the operations scripts, this stack map |
 | `rust-pkgs` | `music-index-tools`, `local-bin-audio` (12 commands), `music-apply-tags`, `mpd-voice`, `renoise-osc`, `pwroute`, `questyle-ctl` |
 | `aurora`, `aurora-plugins` | player renderer, plugins |
 | `nvim-config` | editor; the Tidal plugin was a manual `lazy` clone, not repo-declared |
