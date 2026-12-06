@@ -21,7 +21,7 @@ faiss-cpu==1.15.0
 fastapi==0.99.1
 ffmpeg-python==0.2.0
 ffmpy==1.0.0
-filelock==3.32.3
+filelock==4.3.0
 flatbuffers==25.12.19
 fonttools==4.63.0
 FreeSimpleGUI==5.1.1
