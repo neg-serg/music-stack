@@ -114,7 +114,7 @@ transformers==4.49.0
 triton-rocm==3.7.1
 typing_extensions==4.16.0
 uc-micro-py==2.0.0
-urllib3==2.7.0
+urllib3==2.8.0
 uvicorn==0.22.0
 websockets==10.4
 Werkzeug==3.1.8
