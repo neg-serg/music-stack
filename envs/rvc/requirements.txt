@@ -28,7 +28,7 @@ FreeSimpleGUI==5.1.1
 frozenlist==1.8.0
 fsspec==2026.7.0
 future==1.0.0
-gradio==3.14.0
+gradio==6.16.0
 grpcio==1.83.1
 h11==0.14.0
 hf-xet==1.6.0
