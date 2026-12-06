@@ -3,7 +3,7 @@
 - **venv**: `$MUSIC_AI_BASE/venv-rave311` (Python 3.12, acids-rave 2.3.1)
 - **models**: `/zero/ai/music/rave/*.ts` — `isis.ts`, `sol_ordinario.ts`,
   `VCTK.ts`, `guitar_iil_b2048_r48000_z16.ts`, `crozzoli_*` (653 MB total)
-- **payload**: `music-ai-libs/music_rave.py` (encode → decode to a wav) and
+- **payload**: `music-stack/libs/music_rave.py` (encode → decode to a wav) and
   `music_rave_vc.py` (voice conversion between two models)
 
 ## Run
@@ -11,7 +11,7 @@
 ```bash
 # through the payload (interpreter, LD_LIBRARY_PATH and sample rate handled there)
 /zero/ai/music-ai/venv-rave311/bin/python \
-    "$(nix build --no-link --print-out-paths /etc/nixos#music-ai-libs)/lib/music_rave.py" \
+    "$(nix build --no-link --print-out-paths /etc/nixos#music-ai)/lib/music_rave.py" \
     /zero/ai/music/rave/isis.ts in.wav out.wav
 
 # or the model API directly

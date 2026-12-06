@@ -22,7 +22,7 @@
 # --gpu/--engine afnext uses the audio.cpp GGUF instead (just audio-cpp-models)
 # and needs free VRAM — a resident ollama model will starve it.
 # CPU by default: the ROCm path has crashed on this host; --device cuda
-# overrides, --device auto asks torch. Payload: pkgs.neg.music-ai-libs
+# overrides, --device auto asks torch. Payload: pkgs.neg.music-ai
 # (music_describe.py).
 set -eu
 

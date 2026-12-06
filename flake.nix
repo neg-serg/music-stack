@@ -48,7 +48,7 @@
         # Stdlib-only at import time by design — the heavy wheels live in the
         # venv and load inside the functions that need them — so the suite runs
         # without torch, a model or a GPU.
-        unit = pkgs.runCommand "music-ai-libs-tests" { nativeBuildInputs = [ pkgs.python3 ]; } ''
+        unit = pkgs.runCommand "music-ai-tests" { nativeBuildInputs = [ pkgs.python3 ]; } ''
           cp -r ${./libs} src
           cd src
           python3 -m unittest discover -v

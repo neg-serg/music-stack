@@ -1,4 +1,4 @@
-# music-ai-libs — the payload libraries behind the music/audio-AI launchers
+# music-ai — the payload libraries behind the music/audio-AI launchers
 # (`music-embed`, `music-tags`, `music-describe`, `music-mtg-tags`,
 # `moss-music`, `audio-analysis`, `audio-beats`, `pitch-f0`, `mt3`, `rave`, `rave-vc`,
 # `song2midi`, `stems`, `stems-all`, `transcribe-high`, `tts-clone`). The
@@ -10,7 +10,7 @@
   runCommand,
   python3,
 }:
-runCommand "music-ai-libs" { } ''
+runCommand "music-ai" { } ''
   mkdir -p $out/lib
   # Copy the contents, not the store directory: `cp -r <dir> $out/lib` keeps the
   # source's read-only mode and the bytecode prefix below then cannot write.

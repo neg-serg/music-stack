@@ -235,15 +235,15 @@ install_wheel() {
 print_instructions() {
   local ld lib_root
   ld=$(compute_ld "$SP")
-  # The payloads live in github:neg-serg/music-ai-libs. The wrappers export
-  # their store path as MUSIC_AI_LIB; from a bare shell (no wrapper
-  # environment) resolve the published package instead — this path only
-  # prints a hint, so the fetch is acceptable.
+  # The payloads come from /etc/nixos (`#music-ai`). The wrappers export their
+  # store path as MUSIC_AI_LIB; from a bare shell (no wrapper environment)
+  # resolve the host package instead — this path only prints a hint, so the
+  # build is acceptable.
   lib_root="${MUSIC_AI_LIB:-}"
   if [[ -z "$lib_root" ]] && command -v nix > /dev/null 2>&1; then
-    lib_root=$(nix build --no-link --print-out-paths github:neg-serg/music-ai-libs 2> /dev/null || true)
+    lib_root=$(nix build --no-link --print-out-paths /etc/nixos#music-ai 2> /dev/null || true)
   fi
-  lib_root="${lib_root:-<music-ai-libs>}"
+  lib_root="${lib_root:-<music-ai>}"
   info ""
   info "== use the GPU"
   info "  music-embed --device cuda TRACK.flac"

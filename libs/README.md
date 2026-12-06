@@ -50,10 +50,10 @@ python3 -m unittest discover -v   # the suite alone
 ## How the host consumes it
 
 ```nix
-music-ai-libs = final.callPackage (inputs.music-stack + "/libs/package.nix") { };
+music-ai = final.callPackage (inputs.music-stack + "/libs/package.nix") { };
 
 launchers = pkgs.callPackage (inputs.music-stack + "/libs/launchers.nix") {
-  musicAiLibs = pkgs.neg.music-ai-libs;
+  musicAiLibs = pkgs.neg.music-ai;
   python = pkgs.python312;
   # ... the venv/model paths from features.media.audio.musicTagging
 };
