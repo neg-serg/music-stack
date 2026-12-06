@@ -18,7 +18,8 @@ envs/<tool>/
   README.md         what the tool is, how to run it, what was measured
   env.conf          ENV_DIR=<name under /zero/ai/music-ai>
   requirements.txt  exact pins (importlib.metadata dump), not a wish list
-  setup.sh          create the venv from the pins (--force to wipe)
+  setup.sh          create the venv from the pins (--force to wipe); only
+                    where every pin replays from PyPI
   smoke.sh          cheapest offline proof that the env still works
 scripts/
   music-ai-rocm.sh  swap the CUDA torch wheels for the local ROCm set
@@ -95,11 +96,13 @@ from the pinned flake input, so a change here reaches the host through
 | magenta | `venv-magenta` | 3.12 | — | no recoverable specification, see its README |
 | midi-gen | none | — | `midi-gen/bin/midi-gen` | 12 GB of models, all three venvs deleted; task list in README |
 
-The five `venv-*` rows below `venv-rave311` predate the `envs/` convention and
-are documented by the scripts instead: their venvs are created by
-`music-mtg-setup.sh`, `moss-music-setup.sh` and friends, and `music-ai-status.sh`
-reports on them. Folding them into `envs/` is a later cleanup, not a
-prerequisite for the scripts living here.
+Every row has an `envs/<tool>/` entry: `env.conf`, the measured
+`requirements.txt`, `smoke.sh` and a README. `setup.sh` exists only where the
+pins replay from an index: the analysis, MTG and MOSS environments are built by
+the scripts in `scripts/`, which install a non-PyPI runtime (the local ROCm
+wheel set, the PyTorch CPU index) and fetch the weights in the same pass, so a
+venv-only replay here would be a second copy of that recipe. Their READMEs name
+the command.
 
 ## Rules
 
@@ -114,6 +117,12 @@ prerequisite for the scripts living here.
 - Scripts never write without being asked: `--check` and `--dry-run` are
   read-only, and the destructive step (`--force`, an install, an overwrite of a
   model file) needs the explicit flag.
+
+## Verified 2026-12-06
+
+`./status.sh` reports seven environments and passes for all of them (the two
+remaining rows are documentation-only); the three newest entries were measured
+while their `envs/` directories were written — see `docs/inventory.md`.
 
 ## Verified 2026-12-03
 

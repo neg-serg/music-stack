@@ -45,6 +45,20 @@ ls /zero/ai/music-ai/venv-rave311/lib/python3.12/site-packages
 integration are gone; `docs/stack.md` section 8 lists what went and what stayed
 (SuperDirt stays, it is loaded from raw SuperCollider).
 
+## Added 2026-12-06 — the three operation environments
+
+These used to be documented only by the scripts; they got their `envs/<tool>/`
+entries the same day, and every number below was measured while writing them.
+
+| tool | env | Python | distributions | key pins | smoke |
+| ---- | --- | ------ | ------------- | -------- | ----- |
+| MERT/CLAP analysis | `venv-analysis` | 3.12.14 (uv-managed) | 107 | torch 2.13.0+rocm7.1, transformers 5.16.1, librosa 0.11.0 | 3.5 s: imports, reports `cuda=False` in a bare shell |
+| MTG tagger | `venv-mtg` | 3.12 (uv-managed) | 4 | essentia-tensorflow 2.1b6.dev1389, numpy 2.5.4 | 0.5 s: EffNet-Discogs and 2D predictor classes |
+| MOSS-Music-8B | `venv-moss` | 3.12 (uv-managed) | 48 | torch 2.9.1+cpu, transformers 4.57.1 | 0.9 s: both version pins |
+
+`./status.sh` then reported seven environments (plus the two documentation-only
+rows) and passed for all of them.
+
 ## Open questions
 
 1. **magenta** — nothing on disk says what it was for. Rebuild only after the
