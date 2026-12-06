@@ -110,7 +110,7 @@ torch==2.13.0+rocm7.1
 torchaudio==2.11.0+rocm7.1
 torchfcpe==0.0.4
 tqdm==4.70.0
-transformers==4.49.0
+transformers==5.10.1
 triton-rocm==3.7.1
 typing_extensions==4.16.0
 uc-micro-py==2.0.0
