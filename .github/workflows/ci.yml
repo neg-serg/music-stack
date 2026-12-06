@@ -20,8 +20,9 @@ jobs:
           extra_nix_config: |
             experimental-features = nix-command flakes
 
-      # Two cheap checks: the shared helper self-test and the read-only
-      # contract of the model fetcher. The scripts themselves need a GPU, the
-      # venvs and /zero, so they stay untested here on purpose.
+      # Cheap checks only: the payload build and unit suite, the rendered
+      # launchers, the shared helper self-test and the read-only contract of
+      # the model fetcher. The scripts themselves need a GPU, the venvs and
+      # /zero, so they stay untested here on purpose.
       - name: Nix flake
         run: nix flake check -L

@@ -5,8 +5,9 @@ work on trantor runs out of `/zero/ai/music-ai`, plus the cross-cutting
 operations around them: the GPU torch swap, the model mirrors, the venv repair
 and the derived state (similarity index, tags, playlists).
 
-The payload code those environments import lives in `music-ai-libs`; the NixOS
-tree only links the launchers it actually uses and renders their substitutions.
+The payload code those environments import lives in `libs/` together with the
+launchers; the NixOS tree only links the launchers it actually uses and renders
+their substitutions.
 This repository exists so a venv, its pins and the proof that it still runs have
 a home of their own instead of living in a HOWTO that disappears with the next
 documentation reshuffle.
@@ -33,12 +34,35 @@ scripts/
   fix-music-venvs.sh  re-point the venv interpreters after a Nix GC
   lib.sh            verify_file / venv-version helpers, with lib.test.sh
 status.sh           one line per env: present? smoke passing?
+libs/               payloads and launchers (`libs/README.md`), rendered by
+                    libs/launchers.nix
 docs/inventory.md   measured state of every env, with the evidence
 docs/rebuild.md     how the venvs are built and what the host has to provide
 docs/stack.md       the one-page map of the whole music setup on this host
                     (playback, production, analysis, hardware, data)
-flake.nix           `nix flake check`: the helper self-test and the
-                    read-only contract of the model fetcher
+flake.nix           `nix flake check`: payloads, launchers, the unit suite,
+                    the helper self-test and the model fetcher contract
+```
+
+## Payload libraries and launchers
+
+`libs/` holds the Python payloads the launchers execute and the launchers
+themselves: `music-embed`, `music-tags`, `music-describe`, `music-mtg-tags`,
+`moss-music`, `audio-analysis`, `audio-beats`, `pitch-f0`, `rave`, `rave-vc`,
+`stems`, `demucs`, `groovae`, `midi-transcribe-gpu`, `seed-vc`, `triposr`,
+`tts-clone` and `whisperx`. `libs/launchers.nix` renders them; the host supplies
+the interpreter, venv and model paths, so this repository owns the scripts and
+the payloads while `/etc/nixos` owns the policy. `libs/README.md` carries the
+module table.
+
+The contract the launchers rely on: every module is stdlib-only at import time,
+so torch/transformers/essentia load inside the functions that need them and
+`nix flake check` runs the suite without a venv, a model or a GPU.
+
+```bash
+nix build .#default     # payloads + the compileall gate
+nix build .#launchers   # rendered launchers with placeholder policy
+nix flake check         # payloads, launchers, unit suite, shell contracts
 ```
 
 ## Usage

@@ -1,5 +1,5 @@
 {
-  description = "Music-AI environments on trantor: provisioning, repair, status and the derived-state refresh";
+  description = "Music-AI on trantor: payload libraries, launchers, environments and operations";
 
   # The revision /etc/nixos pins, so a standalone build here resolves against
   # the package set the host actually runs. Consumers pass
@@ -14,10 +14,47 @@
       forAllSystems = f: nixpkgs.lib.genAttrs systems (system: f nixpkgs.legacyPackages.${system});
     in
     {
-      # The scripts are host operations: they write into /zero, start venvs and
-      # talk to a GPU, so they are not packages. What does hold off-host is the
-      # shared helper layer and the read-only contract of the model fetcher.
+      # The payloads and their shell launchers. The host calls `libs/package.nix`
+      # and `libs/launchers.nix` through callPackage and supplies the venv and
+      # model policy itself; these builds only prove the tree renders with
+      # placeholder values.
+      packages = forAllSystems (pkgs: {
+        default = pkgs.callPackage ./libs/package.nix { };
+
+        launchers = pkgs.callPackage ./libs/launchers.nix {
+          musicAiLibs = pkgs.callPackage ./libs/package.nix { };
+          python = pkgs.python312;
+          midiTranscribePayload = pkgs.runCommand "midi-transcribe-payload-stub" { } ''
+            mkdir -p $out/lib/midi-transcribe
+          '';
+          gccLibDir = "${pkgs.gcc.cc.lib}/lib";
+          zlibLibDir = "${pkgs.zlib}/lib";
+          zstdLibDir = "${pkgs.zstd.out}/lib";
+          musicAiBase = "/tmp/music-ai";
+          hfHome = "/tmp/music-ai/hf";
+          mtgVenv = "/tmp/music-ai/venv-mtg";
+          mtgModels = "/tmp/music-ai/models/mtg";
+          describeModel = "test/model";
+          describeDevice = "cpu";
+          describeEngine = "transformers";
+          describeGpuModel = "test/gpu";
+        };
+      });
+
       checks = forAllSystems (pkgs: {
+        build = self.packages.${pkgs.stdenv.hostPlatform.system}.default;
+        launchers = self.packages.${pkgs.stdenv.hostPlatform.system}.launchers;
+
+        # Stdlib-only at import time by design — the heavy wheels live in the
+        # venv and load inside the functions that need them — so the suite runs
+        # without torch, a model or a GPU.
+        unit = pkgs.runCommand "music-ai-libs-tests" { nativeBuildInputs = [ pkgs.python3 ]; } ''
+          cp -r ${./libs} src
+          cd src
+          python3 -m unittest discover -v
+          touch $out
+        '';
+
         lib-self-test = pkgs.runCommand "check-lib-self-test" { } ''
           scripts=${./scripts}
           bash "$scripts/lib.test.sh"
@@ -44,6 +81,15 @@
           [ ! -e "$work/dry-missing" ]
           touch $out
         '';
+      });
+
+      devShells = forAllSystems (pkgs: {
+        default = pkgs.mkShell {
+          packages = [
+            pkgs.python3
+            pkgs.nixfmt-rfc-style
+          ];
+        };
       });
 
       formatter = forAllSystems (pkgs: pkgs.nixfmt-rfc-style);
