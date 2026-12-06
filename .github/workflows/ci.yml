@@ -1,0 +1,27 @@
+name: CI
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: cachix/install-nix-action@v32
+        with:
+          extra_nix_config: |
+            experimental-features = nix-command flakes
+
+      # Two cheap checks: the shared helper self-test and the read-only
+      # contract of the model fetcher. The scripts themselves need a GPU, the
+      # venvs and /zero, so they stay untested here on purpose.
+      - name: Nix flake
+        run: nix flake check -L
