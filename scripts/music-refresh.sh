@@ -10,7 +10,7 @@
 #   music-refresh.sh [--index-args "ARGS"] [--tags-file FILE] [--playlists DIR]
 #                    [--by GROUPS] [--music-dir DIR] [--min-score X]
 #                    [--per-list N] [--describe-limit N] [--mf-tags FILE]
-#                    [--describe-exclude GLOB]
+#                    [--describe-exclude GLOB] [--index-exclude GLOB]
 #                    [--skip-tags] [--skip-playlists] [--skip-describe]
 #                    [--check] [--dry-run]
 #
@@ -31,6 +31,9 @@
 #   --describe-exclude glob the describe step skips (default "samples/*": the
 #                    sample library is 11.5k files and none of them is a track
 #                    worth describing; leaving them in wastes the whole pass)
+#   --index-exclude  glob the index scan skips (default "samples/*": the same
+#                    sample library would otherwise spend hours in MERT for
+#                    vectors no playlist or similarity query asks for)
 #   --skip-describe  keep the index/tags/playlists steps only
 #   --skip-tags      only refresh the index (and playlists from existing tags)
 #   --skip-playlists skip playlist generation
@@ -53,13 +56,14 @@ MF_TAGS="${MUSIC_DESCRIBE_TAGS:-$HOME/.cache/music-describe/tags.jsonl}"
 # their "genre/mood" answer feeds nothing. Deep nesting is why the matcher
 # works on the library-relative path (see _excluded in music_describe.py).
 DESCRIBE_EXCLUDE="${MUSIC_DESCRIBE_EXCLUDE:-samples/*}"
+INDEX_EXCLUDE="${MUSIC_INDEX_EXCLUDE:-samples/*}"
 SKIP_TAGS=""
 SKIP_DESCRIBE=""
 SKIP_PLAYLISTS=""
 MODE="apply"
 
 usage() {
-  sed -n '2,41p' "$0" | sed 's/^# \{0,1\}//'
+  sed -n '2,43p' "$0" | sed 's/^# \{0,1\}//'
   exit "${1:-0}"
 }
 
@@ -103,6 +107,10 @@ while [[ $# -gt 0 ]]; do
       ;;
     --describe-exclude)
       DESCRIBE_EXCLUDE="${2:?--describe-exclude needs a glob}"
+      shift 2
+      ;;
+    --index-exclude)
+      INDEX_EXCLUDE="${2:?--index-exclude needs a glob}"
       shift 2
       ;;
     --skip-describe)
@@ -158,8 +166,13 @@ resolve_tool() {
 
 steps=()
 if index_tool="$(resolve_tool music-index)"; then
-  # shellcheck disable=SC2206  # word splitting is intended for the arg string
-  steps+=("index:$index_tool $INDEX_ARGS")
+  if [[ -n "$INDEX_EXCLUDE" ]]; then
+    # shellcheck disable=SC2206  # word splitting is intended for the arg string
+    steps+=("index:$index_tool $INDEX_ARGS --exclude '$INDEX_EXCLUDE'")
+  else
+    # shellcheck disable=SC2206  # word splitting is intended for the arg string
+    steps+=("index:$index_tool $INDEX_ARGS")
+  fi
 else
   steps+=("index:MISSING")
 fi
