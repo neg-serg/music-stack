@@ -1,7 +1,7 @@
 cuda-bindings==13.3.1
 cuda-pathfinder==1.8.1
 cuda-toolkit==13.0.3.0
-filelock==3.32.5
+filelock==4.3.0
 fsspec==2026.7.0
 importlib_resources==7.1.0
 Jinja2==3.1.6
