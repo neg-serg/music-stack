@@ -27,7 +27,7 @@ nvidia-nvshmem-cu13==3.4.5
 nvidia-nvtx==13.0.85
 packaging==26.3
 pretty_midi==0.2.11.post0
-setuptools==84.0.0
+setuptools==84.1.0
 six==1.17.0
 sympy==1.14.0
 torch==2.14.0
